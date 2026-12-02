@@ -158,6 +158,8 @@ header{position:relative;z-index:80;background:var(--bg);border-bottom:1px solid
 .trans-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
 .trans-card{background:var(--surface);border:1px solid var(--border);overflow:hidden}
 .trans-photos{display:grid;grid-template-columns:1fr 1fr}
+.trans-photos.three{grid-template-columns:1fr 1fr 1fr}
+.trans-photos.three figure{aspect-ratio:3/4}
 .trans-photos figure{position:relative;overflow:hidden;aspect-ratio:4/5}
 .trans-photos img{width:100%;height:100%;object-fit:cover}
 .trans-photos figcaption{position:absolute;left:12px;top:12px;background:rgba(34,26,24,.85);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px}
@@ -308,7 +310,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
     </div>
     <div class="hero-photos">
       <figure class="hero-photo-main">
-        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1600&auto=format&fit=crop" alt="Close-up of manicured nails with a soft nude polish" fetchpriority="high">
+        <img src="https://images.pexels.com/photos/41062000/pexels-photo-41062000.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Close-up of manicured nails" fetchpriority="high">
       </figure>
       <figure class="hero-photo-small">
         <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy">
@@ -355,28 +357,27 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
     </div>
     <h3 class="serif rv" style="font-size:28px;margin-top:40px">This month&rsquo;s most requested</h3>
     <div class="hot-row">
-      <button class="hot-card rv" type="button" data-lightbox="0"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="French manicure with gold style example" loading="lazy"></figure><div class="g-label"><span>French + Gold</span><span>Square · Long</span></div></button>
-      <button class="hot-card rv d1" type="button" data-lightbox="1"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy"></figure><div class="g-label"><span>Glitter Almond</span><span>Almond · Crystals</span></div></button>
-      <button class="hot-card rv d2" type="button" data-lightbox="2"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Bold red nails style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span>Glossy · Statement</span></div></button>
+      <button class="hot-card rv" type="button" data-lightbox="0"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.pexels.com/photos/41062007/pexels-photo-41062007.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Long almond nails in deep burgundy, style example" loading="lazy"></figure><div class="g-label"><span>Vino Almond</span><span>Almond · Deep burgundy</span></div></button>
+      <button class="hot-card rv d1" type="button" data-lightbox="1"><span class="hot-badge">★ Hot pick</span><figure><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1498326/inspiration/4a41d7c7699347b9a30ffaa0c8de3b-patricia-nails-inspiration-8061538c8e2546bab2d07bbfc9e054-booksy.jpeg" alt="Leopard print nails with nude base, style example" loading="lazy"></figure><div class="g-label"><span>Animal Print + Vino</span><span>Leopard · Burgundy</span></div></button>
+      <button class="hot-card rv d2" type="button" data-lightbox="2"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Glossy red almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span>Glossy · Almond</span></div></button>
     </div>
     <div class="filters rv" role="group" aria-label="Filter styles">
       <button class="filter-btn active" data-filter="all">All</button>
       <button class="filter-btn hot" data-filter="hot">★ Hot pick</button>
-      <button class="filter-btn" data-filter="french">French + Gold</button>
-      <button class="filter-btn" data-filter="glitter">Glitter</button>
-      <button class="filter-btn" data-filter="bold">Bold</button>
+      <button class="filter-btn" data-filter="vino">Vino</button>
       <button class="filter-btn" data-filter="animal">Animal</button>
-      <button class="filter-btn" data-filter="floral">3D</button>
+      <button class="filter-btn" data-filter="bold">Bold</button>
+      <button class="filter-btn" data-filter="glitter">Glitter</button>
       <button class="filter-btn" data-filter="natural">Natural</button>
     </div>
     <div class="gallery" id="gallery">
-      <button class="g-item rv" type="button" data-style="french hot" data-title="French + Gold" data-sub="Square · Long" data-service="French + Gold nails" data-lightbox="0"><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="French manicure with gold style example" loading="lazy"></figure><div class="g-label"><span>French + Gold</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv d1" type="button" data-style="glitter hot" data-title="Glitter Almond" data-sub="Almond · Crystals" data-service="glitter almond nails" data-lightbox="1"><figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy"></figure><div class="g-label"><span>Glitter Almond</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv d2" type="button" data-style="bold hot" data-title="Bold Red" data-sub="Glossy · Statement" data-service="bold red nails" data-lightbox="2"><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Bold red nails style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv" type="button" data-style="animal" data-title="Animal Print" data-sub="Leopard · Rhinestones" data-service="animal print nails" data-lightbox="3"><figure><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1498326/inspiration/4a41d7c7699347b9a30ffaa0c8de3b-patricia-nails-inspiration-8061538c8e2546bab2d07bbfc9e054-booksy.jpeg" alt="Animal print nail art style example" loading="lazy"></figure><div class="g-label"><span>Animal Print</span><span>Leopard · Rhinestones</span></div></button>
-      <button class="g-item rv d1" type="button" data-style="floral" data-title="3D Floral" data-sub="Bows · Flowers" data-service="3D floral nails" data-lightbox="4"><figure><img src="https://images.unsplash.com/photo-1599948128020-9a44505b0d1b?q=80&w=1200&auto=format&fit=crop" alt="3D floral nail art style example" loading="lazy"></figure><div class="g-label"><span>3D Floral</span><span>Bows · Flowers</span></div></button>
-      <button class="g-item rv d2" type="button" data-style="natural" data-title="Natural Builder Gel" data-sub="Nude · Clean" data-service="natural builder gel nails" data-lightbox="5"><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Natural builder gel nails style example" loading="lazy"></figure><div class="g-label"><span>Natural Builder Gel</span><span>Nude · Clean</span></div></button>
-      <button class="g-item rv" type="button" data-style="french" data-title="Soft Nude French" data-sub="Nude base · White tip" data-service="a soft nude French manicure" data-lightbox="6"><figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Soft nude French manicure style example" loading="lazy"></figure><div class="g-label"><span>Soft Nude French</span><span>Nude · White tip</span></div></button>
+      <button class="g-item rv" type="button" data-style="vino hot" data-title="Vino Almond" data-sub="Almond · Deep burgundy" data-service="a vino almond set" data-lightbox="0"><figure><img src="https://images.pexels.com/photos/41062007/pexels-photo-41062007.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Long almond nails in deep burgundy, style example" loading="lazy"></figure><div class="g-label"><span>Vino Almond</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv d1" type="button" data-style="animal hot" data-title="Animal Print + Vino" data-sub="Leopard · Burgundy" data-service="animal print + vino nails" data-lightbox="1"><figure><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1498326/inspiration/4a41d7c7699347b9a30ffaa0c8de3b-patricia-nails-inspiration-8061538c8e2546bab2d07bbfc9e054-booksy.jpeg" alt="Leopard print nails with nude base, style example" loading="lazy"></figure><div class="g-label"><span>Animal Print + Vino</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv d2" type="button" data-style="bold hot" data-title="Bold Red" data-sub="Glossy · Almond" data-service="bold red nails" data-lightbox="2"><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Glossy red almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv" type="button" data-style="natural" data-title="Natural Nude" data-sub="Short · Clean" data-service="a natural nude set" data-lightbox="3"><figure><img src="https://images.pexels.com/photos/6941115/pexels-photo-6941115.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Short natural nude nails, style example" loading="lazy"></figure><div class="g-label"><span>Natural Nude</span><span>Short · Clean</span></div></button>
+      <button class="g-item rv d1" type="button" data-style="glitter" data-title="Silver Glitter" data-sub="Grey · Silver glitter" data-service="silver glitter nails" data-lightbox="4"><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Grey and silver glitter nails, style example" loading="lazy"></figure><div class="g-label"><span>Silver Glitter</span><span>Grey · Silver glitter</span></div></button>
+      <button class="g-item rv d2" type="button" data-style="bold glitter" data-title="Burgundy + Glitter" data-sub="Wine · Cat-eye glitter" data-service="burgundy nails with glitter" data-lightbox="5"><figure><img src="https://images.pexels.com/photos/35013068/pexels-photo-35013068.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Deep burgundy nails with a silver glitter accent, style example" loading="lazy"></figure><div class="g-label"><span>Burgundy + Glitter</span><span>Wine · Cat-eye glitter</span></div></button>
+      <button class="g-item rv" type="button" data-style="natural" data-title="Soft Nude" data-sub="Nude pink · Almond" data-service="a soft nude set" data-lightbox="6"><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="Soft nude pink almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Soft Nude</span><span>Nude pink · Almond</span></div></button>
     </div>
   </div></div>
 </section>
@@ -386,21 +387,18 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   <div class="section"><div class="wrap">
     <p class="eyebrow rv">Cambios · Transformations</p>
     <h2 class="rv">Before &amp; after</h2>
-    <p class="lede rv d1">The change Karen&rsquo;s clients come back for — from bare, natural nails to a finished set. These are style examples, not one client&rsquo;s photos.</p>
+    <p class="lede rv d1">Karen posts the before and after of almost every set she does — same hands, same client, start to finish. This one is from her Instagram, Nov 5, 2026.</p>
     <div class="trans-pair">
       <article class="trans-card rv">
-        <div class="trans-photos">
-          <figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Natural bare nails, before style example" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="Finished French and gold nails, after style example" loading="lazy"><figcaption>After</figcaption></figure>
+        <div class="trans-photos three">
+          <figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="Short natural nails before the service, style example" loading="lazy"><figcaption>Antes</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Nails being worked on during the service" loading="lazy"><figcaption>Durante</figcaption></figure>
+          <figure><img src="https://images.pexels.com/photos/41062007/pexels-photo-41062007.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Finished long burgundy nails after the service, style example" loading="lazy"><figcaption>Después</figcaption></figure>
         </div>
-        <div class="trans-body"><h3>Natural → French + Gold</h3><p>Clean cuticle work, a nude base and a crisp white tip with gold — the set Karen is asked for most.</p><div style="margin-top:16px"><button class="wa-link" data-service="a French + Gold set like the transformation">Book this look on WhatsApp →</button></div></div>
+        <div class="trans-body"><h3>Short &amp; bare → Long square, burgundy French</h3><p>Tip extensions with a Poly Gel overlay — nude base, deep burgundy French tips and one burgundy swirl accent. From her post &ldquo;Un hermoso antes y después!&rdquo;</p><div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap"><button class="wa-link" data-service="a burgundy French set like the transformation">Book this look on WhatsApp →</button><a class="wa-link" href="https://www.instagram.com/p/DfYAxSBIcP1/" target="_blank" rel="noopener" style="text-decoration:none">See the real post on Instagram →</a></div></div>
       </article>
       <article class="trans-card rv d1">
-        <div class="trans-photos">
-          <figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Short natural nails, before style example" loading="lazy"><figcaption>Before</figcaption></figure>
-          <figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Finished glitter almond nails, after style example" loading="lazy"><figcaption>After</figcaption></figure>
-        </div>
-        <div class="trans-body"><h3>Short → Glitter Almond</h3><p>Length, shape and sparkle — extensions finished with glitter and crystals for a night out.</p><div style="margin-top:16px"><button class="wa-link" data-service="a glitter almond set like the transformation">Book this look on WhatsApp →</button></div></div>
+        <div class="trans-body" style="padding:28px 22px"><h3>Every set has a before &amp; after</h3><p style="margin-top:12px">Almost every client Karen does gets posted as a before and after — new clients arriving with damaged or grown-out nails, and leaving with a finished set. See them all in her CAMBIOS highlight on Instagram.</p><div style="margin-top:20px"><a class="wa-link" href="https://www.instagram.com/stories/highlights/17870266908624178/" target="_blank" rel="noopener" style="text-decoration:none">See CAMBIOS on Instagram →</a></div><div style="margin-top:16px"><button class="wa-link" data-service="a transformation like the ones on Instagram">Book your transformation on WhatsApp →</button></div></div>
       </article>
     </div>
     <p class="gallery-note rv">See real client transformations on her Instagram highlight “CAMBIOS” — <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">@karen.quinteronails</a>.</p>
@@ -481,7 +479,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
         </div>
       </div>
       <div class="foot-bottom">
-        <span>Photos: Unsplash.</span>
+        <span>Photos: Unsplash &amp; Pexels.</span>
         <span>© 2026 Karen Quintero Nails · Charlotte, NC</span>
       </div>
     </div>
