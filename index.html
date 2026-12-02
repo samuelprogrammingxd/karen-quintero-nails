@@ -16,8 +16,8 @@
   --border:#E4DAD0; --ease:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Archivo',system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow:hidden;height:100dvh}
 img{display:block;max-width:100%}
 a{color:inherit}
 button{font-family:inherit;cursor:pointer}
@@ -25,41 +25,69 @@ button{font-family:inherit;cursor:pointer}
 .wrap{max-width:1240px;margin:0 auto;padding-left:32px;padding-right:32px}
 h1,h2,.serif{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
-.section{padding:96px 0}
+.section{padding:72px 0 96px}
 .section h2{font-size:clamp(38px,5vw,64px);margin:14px 0 16px}
 .lede{font-size:18px;color:var(--muted);max-width:560px}
 .rule{height:1px;background:var(--border);border:0}
 
-/* ---------- header ---------- */
-header{position:sticky;top:0;z-index:60;background:var(--bg);border-bottom:1px solid var(--border);transition:box-shadow .3s var(--ease)}
-header.scrolled{box-shadow:0 8px 30px rgba(34,26,24,.08)}
+/* ---------- header: wordmark + WhatsApp + hamburger only ---------- */
+header{position:relative;z-index:80;background:var(--bg);border-bottom:1px solid var(--border)}
 .header-in{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
-.wordmark{font-family:'Fraunces',serif;font-size:22px;font-weight:700;text-decoration:none;line-height:1.1}
+.wordmark{font-family:'Fraunces',serif;font-size:22px;font-weight:700;text-decoration:none;line-height:1.1;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
 .wordmark small{display:block;font-family:'Archivo',sans-serif;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
-nav.main-nav{display:flex;gap:26px}
-nav.main-nav a{text-decoration:none;font-weight:600;font-size:14px}
-nav.main-nav a:hover{color:var(--accent)}
+.header-actions{display:flex;align-items:center;gap:12px}
 .btn{display:inline-block;background:var(--accent);color:#fff;border:1px solid var(--accent);padding:12px 22px;font-weight:700;font-size:14px;letter-spacing:.02em;text-decoration:none;transition:background .25s var(--ease),transform .25s var(--ease)}
 .btn:hover{background:var(--accent-dark);border-color:var(--accent-dark)}
 .btn:active{transform:scale(.97)}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:#fff}
-.menu-btn{display:none;background:none;border:1px solid var(--border);padding:10px 14px;font-weight:700;font-size:14px}
-.mobile-nav{display:none}
+.btn.small{padding:10px 16px}
+.hamburger{display:flex;flex-direction:column;justify-content:center;gap:6px;width:48px;height:48px;padding:0 12px;background:var(--ink);border:1px solid var(--ink);transition:background .25s var(--ease),transform .25s var(--ease)}
+.hamburger span{display:block;height:2px;background:#fff;transition:transform .3s var(--ease),opacity .25s var(--ease)}
+.hamburger:hover{background:var(--accent);border-color:var(--accent)}
+.hamburger:active{transform:scale(.96)}
+.hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
 
-/* ---------- hero ---------- */
-.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:88vh;align-items:stretch}
-.hero-copy{padding:88px 48px 88px 32px;display:flex;flex-direction:column;justify-content:center;max-width:640px;margin-left:auto}
-.hero-copy h1{font-size:clamp(48px,6.2vw,84px)}
+/* ---------- full menu overlay ---------- */
+.menu-overlay{position:fixed;inset:0;z-index:90;background:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
+.menu-overlay.open{opacity:1;visibility:visible;transform:translateY(0)}
+.menu-overlay .wrap{width:100%}
+.menu-overlay p.eyebrow{color:#E8B4B8}
+.menu-list{list-style:none;margin-top:24px}
+.menu-list button{display:flex;align-items:baseline;gap:18px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;padding:14px 0;font-family:'Fraunces',serif;font-size:clamp(30px,5vw,52px);font-weight:600;text-align:left;transition:transform .3s var(--ease),color .25s var(--ease)}
+.menu-list button:hover{transform:translateX(10px);color:#F3D9C8}
+.menu-list button .num{font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.2em}
+.menu-foot{margin-top:36px;display:flex;gap:24px;flex-wrap:wrap;font-weight:700}
+.menu-foot a{text-decoration:none}
+.menu-foot a:hover{text-decoration:underline}
+
+/* ---------- one screen at a time, no page scroll ---------- */
+.screens{position:relative;height:calc(100dvh - 71px);overflow:hidden}
+.screen{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(14px) scale(.995);transition:opacity .45s var(--ease),transform .45s var(--ease),visibility .45s;scrollbar-width:thin}
+.screen.active{opacity:1;visibility:visible;transform:none}
+.screen::-webkit-scrollbar{width:8px}
+.screen::-webkit-scrollbar-thumb{background:var(--border)}
+
+/* ---------- hero (bigger, editorial) ---------- */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:100%;align-items:stretch}
+.hero-copy{padding:72px 48px 72px 32px;display:flex;flex-direction:column;justify-content:center;max-width:680px;margin-left:auto}
+.hero-copy h1{font-size:clamp(56px,7vw,108px)}
 .hero-copy h1 em{font-style:italic;color:var(--accent)}
-.hero-copy p{font-size:19px;color:var(--muted);margin:22px 0 30px;max-width:480px}
+.hero-copy p{font-size:19px;color:var(--muted);margin:22px 0 30px;max-width:500px}
 .hero-actions{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .hero-note{margin-top:26px;font-size:14px;color:var(--muted)}
 .hero-note strong{color:var(--ink)}
-.hero-photo{position:relative;overflow:hidden;min-height:420px}
-.hero-photo img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 1.4s var(--ease)}
-.hero.loaded .hero-photo img{transform:scale(1)}
-.hero-photo figcaption{position:absolute;left:20px;bottom:20px;background:var(--surface);padding:10px 16px;font-size:13px;font-weight:600}
+.hero-strip{margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.hero-photos{position:relative;min-height:480px}
+.hero-photo-main{position:absolute;inset:0;overflow:hidden}
+.hero-photo-main img{width:100%;height:100%;object-fit:cover;transform:scale(1.07);transition:transform 1.4s var(--ease)}
+.hero.loaded .hero-photo-main img{transform:scale(1)}
+.hero-photo-small{position:absolute;left:-72px;bottom:48px;width:46%;border:10px solid var(--bg);overflow:hidden;box-shadow:0 18px 40px rgba(34,26,24,.22)}
+.hero-photo-small img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s var(--ease)}
+.hero-photo-small:hover img{transform:scale(1.03)}
+.hero-photo-small figcaption{position:absolute;left:0;right:0;bottom:0;background:rgba(34,26,24,.82);color:#fff;padding:8px 12px;font-size:12px;font-weight:700}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:inline-block;transform:translateY(110%);transition:transform .7s var(--ease)}
 .hero.loaded h1 .line>span{transform:translateY(0)}
@@ -67,14 +95,14 @@ nav.main-nav a:hover{color:var(--accent)}
 .hero.loaded h1 .line:nth-child(3)>span{transition-delay:.24s}
 
 /* ---------- marquee ---------- */
-.marquee{background:var(--accent);color:#fff;overflow:hidden;padding:16px 0;white-space:nowrap}
-.marquee-track{display:inline-block;animation:marquee 26s linear infinite;font-family:'Fraunces',serif;font-size:20px;letter-spacing:.04em}
+.marquee{background:var(--accent);color:#fff;overflow:hidden;padding:14px 0;white-space:nowrap}
+.marquee-track{display:inline-block;animation:marquee 26s linear infinite;font-family:'Fraunces',serif;font-size:19px;letter-spacing:.04em}
 .marquee-track span{margin:0 18px}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 
 /* ---------- services menu ---------- */
 .services-list{margin-top:48px;border-top:1px solid var(--border)}
-.service{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding:28px 0;border-bottom:1px solid var(--border);align-items:start}
+.service{display:grid;grid-template-columns:1fr auto;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--border);align-items:start}
 .service h3{font-family:'Fraunces',serif;font-size:26px;font-weight:600}
 .service p{color:var(--muted);max-width:620px;margin-top:6px}
 .service .book-col{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
@@ -85,18 +113,57 @@ nav.main-nav a:hover{color:var(--accent)}
 /* ---------- gallery ---------- */
 .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-.filter-btn{background:transparent;border:1px solid var(--border);padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.03em;transition:all .25s var(--ease)}
+.filter-btn{background:transparent;border:1px solid var(--border);padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.03em;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
 .filter-btn:hover{border-color:var(--ink)}
 .filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.filter-btn.hot.active{background:var(--accent);border-color:var(--accent)}
+.hot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+.hot-card{position:relative;overflow:hidden;background:var(--surface2);border:0;padding:0;text-align:left}
+.hot-card figure{overflow:hidden;aspect-ratio:4/5}
+.hot-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
+.hot-card:hover img{transform:scale(1.03)}
+.hot-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px}
+.hot-card .g-label{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;background:var(--surface)}
+.hot-card .g-label span:last-child{color:var(--muted);font-weight:500}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.g-item{overflow:hidden;background:var(--surface2)}
+.g-item{overflow:hidden;background:var(--surface2);border:0;padding:0;text-align:left;transition:opacity .35s var(--ease),transform .35s var(--ease)}
 .g-item.hidden{display:none}
 .g-item figure{overflow:hidden;aspect-ratio:4/5}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
 .g-item:hover img{transform:scale(1.03)}
-.g-item .g-label{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600}
+.g-item .g-label{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;background:var(--surface)}
 .g-item .g-label span:last-child{color:var(--muted);font-weight:500}
+.g-item .hot-tag{color:var(--accent);font-weight:700}
 .gallery-note{margin-top:20px;font-size:14px;color:var(--muted)}
+
+/* ---------- lightbox ---------- */
+.lightbox{position:fixed;inset:0;z-index:120;background:rgba(34,26,24,.92);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
+.lightbox.open{opacity:1;visibility:visible}
+.lightbox figure{max-width:520px;width:100%;transform:scale(.96);transition:transform .3s var(--ease)}
+.lightbox.open figure{transform:scale(1)}
+.lightbox img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.lightbox figcaption{background:var(--surface);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.lightbox figcaption b{font-family:'Fraunces',serif;font-size:22px}
+.lightbox figcaption span{color:var(--muted);font-size:14px}
+.lb-btn{position:absolute;background:var(--surface);border:1px solid var(--border);width:48px;height:48px;font-size:22px;font-weight:700;transition:background .25s var(--ease),transform .25s var(--ease)}
+.lb-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lb-btn:active{transform:scale(.95)}
+.lb-close{top:20px;right:20px}
+.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
+.lb-next{right:16px;top:50%;transform:translateY(-50%)}
+.lb-prev:active,.lb-next:active{transform:translateY(-50%) scale(.95)}
+.lb-book{margin-top:14px}
+
+/* ---------- transformations ---------- */
+.trans-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.trans-card{background:var(--surface);border:1px solid var(--border);overflow:hidden}
+.trans-photos{display:grid;grid-template-columns:1fr 1fr}
+.trans-photos figure{position:relative;overflow:hidden;aspect-ratio:4/5}
+.trans-photos img{width:100%;height:100%;object-fit:cover}
+.trans-photos figcaption{position:absolute;left:12px;top:12px;background:rgba(34,26,24,.85);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px}
+.trans-card .trans-body{padding:20px 22px}
+.trans-card h3{font-family:'Fraunces',serif;font-size:24px}
+.trans-card p{color:var(--muted);margin-top:6px}
 
 /* ---------- what to book ---------- */
 .guide{margin-top:48px}
@@ -116,21 +183,25 @@ nav.main-nav a:hover{color:var(--accent)}
 .about h2{font-size:clamp(36px,4.5vw,56px)}
 .about p{color:var(--muted);font-size:18px;margin-top:18px;max-width:520px}
 .about .sig{font-family:'Fraunces',serif;font-size:28px;font-style:italic;color:var(--accent);margin-top:24px}
+.about-note{font-size:13px;color:var(--muted);margin-top:12px}
 
 /* ---------- book band ---------- */
-.book-band{background:var(--accent);color:#fff}
+.book-band{background:var(--accent);color:#fff;min-height:100%;display:flex;align-items:center}
 .book-band h2{color:#fff}
 .book-band .lede{color:rgba(255,255,255,.82)}
-.book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.book-band .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;width:100%}
 .book-band .btn{background:#fff;color:var(--accent);border-color:#fff}
 .book-band .btn:hover{background:var(--surface2);border-color:var(--surface2)}
 .book-lines{border-left:1px solid rgba(255,255,255,.35);padding-left:32px;display:grid;gap:18px}
 .book-lines div b{display:block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;opacity:.75}
 .book-lines div a,.book-lines div span{font-size:19px;font-weight:600;text-decoration:none}
 .book-lines div a:hover{text-decoration:underline}
+.book-photo{margin-top:32px;max-width:420px;overflow:hidden}
+.book-photo img{width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .5s var(--ease)}
+.book-photo:hover img{transform:scale(1.02)}
 
-/* ---------- footer ---------- */
-footer{background:var(--ink);color:#fff;padding:64px 0 32px}
+/* ---------- footer (inside Book screen) ---------- */
+footer{background:var(--ink);color:#fff;padding:56px 0 32px}
 .foot-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
 footer h3{font-family:'Fraunces',serif;font-size:28px}
 footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
@@ -139,230 +210,224 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
 .foot-links a:hover{color:#E8B4B8}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:48px;padding-top:24px;font-size:13px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
-/* ---------- sticky whatsapp (mobile) ---------- */
-.wa-float{display:none;position:fixed;right:16px;bottom:16px;z-index:70;background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+/* ---------- sticky whatsapp (mobile + desktop, never switches screens) ---------- */
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:70;background:#25D366;color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
 .wa-float:active{transform:scale(.96)}
 
-/* ---------- reveals ---------- */
+/* ---------- reveals (varied, transform+opacity only) ---------- */
 .rv{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .rv.clip{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path .7s var(--ease),opacity .5s var(--ease)}
 .rv.scale{transform:scale(.96)}
 .rv.in{opacity:1;transform:none;clip-path:inset(0 0 0% 0)}
-.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
 
 @media (max-width:900px){
   .hero{grid-template-columns:1fr;min-height:0}
-  .hero-copy{padding:64px 20px;max-width:none}
-  .hero-photo{min-height:380px}
+  .hero-copy{padding:56px 20px 40px;max-width:none}
+  .hero-photos{min-height:420px}
+  .hero-photo-small{left:20px;width:52%;bottom:24px}
   .wrap{padding-left:20px;padding-right:20px}
-  .section{padding:64px 0}
-  .gallery{grid-template-columns:repeat(2,1fr)}
+  .section{padding:56px 0 72px}
+  .gallery,.hot-row{grid-template-columns:repeat(2,1fr)}
+  .trans-pair{grid-template-columns:1fr}
   .guide-row{grid-template-columns:56px 1fr;gap:16px}
   .guide-row .pick{grid-column:2}
   .about{grid-template-columns:1fr;gap:32px}
   .book-band .wrap{grid-template-columns:1fr}
   .book-lines{border-left:0;padding-left:0}
   .foot-grid{grid-template-columns:1fr}
-  nav.main-nav,.header-in .btn{display:none}
-  .menu-btn{display:block}
-  .mobile-nav{display:none;flex-direction:column;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 20px 20px}
-  .mobile-nav.open{display:flex}
-  .mobile-nav a{padding:12px 0;border-bottom:1px solid var(--border);text-decoration:none;font-weight:600}
-  .mobile-nav a:last-child{border-bottom:0}
-  .wa-float{display:inline-block}
+  .header-in .btn.small{display:none}
+  .lb-prev{left:8px}.lb-next{right:8px}
 }
 @media (max-width:520px){
-  .gallery{grid-template-columns:1fr}
+  .gallery,.hot-row{grid-template-columns:1fr}
   .service{grid-template-columns:1fr}
   .service .book-col{align-items:flex-start;text-align:left}
+  .menu-list button{font-size:32px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none;clip-path:none}
   .hero h1 .line>span{transform:none}
-  .hero-photo img{transform:none}
+  .hero-photo-main img{transform:none}
+  .screen{transform:none}
 }
 </style>
 </head>
 <body>
-<header id="header">
+<header>
   <div class="wrap header-in">
-    <a class="wordmark" href="#top">Karen Quintero<small>Nails · Charlotte</small></a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#styles">Styles</a>
-      <a href="#guide">What to book</a>
-      <a href="#about">About Karen</a>
-      <a href="#book">Book</a>
-    </nav>
-    <a class="btn" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileNav">Menu</button>
-  </div>
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">
-    <a href="#services">Services</a>
-    <a href="#styles">Styles</a>
-    <a href="#guide">What to book</a>
-    <a href="#about">About Karen</a>
-    <a href="#book">Book on WhatsApp</a>
-  </nav>
-</header>
-<main id="top">
-
-<!-- HERO -->
-<section class="hero" id="hero">
-  <div class="hero-copy">
-    <p class="eyebrow">Nails · Charlotte, NC</p>
-    <h1>
-      <span class="line"><span>Nails that make</span></span>
-      <span class="line"><span>you <em>love</em></span></span>
-      <span class="line"><span>your hands.</span></span>
-    </h1>
-    <p>Hi, I&rsquo;m Karen. I create nails that make you love your hands — clean work, careful detail, and designs made for you.</p>
-    <div class="hero-actions">
-      <a class="btn" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
-      <a class="btn ghost" href="#styles">See the styles</a>
+    <button class="wordmark" type="button" data-goto="home">Karen Quintero<small>Nails · Charlotte</small></button>
+    <div class="header-actions">
+      <a class="btn small" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
+      <button class="hamburger" id="menuBtn" aria-expanded="false" aria-controls="menuOverlay" aria-label="Open menu"><span></span><span></span><span></span></button>
     </div>
-    <p class="hero-note"><strong>Russian manicure · Extensions · Overlay</strong><br>Booking is by WhatsApp only — (704) 726-8969</p>
   </div>
-  <figure class="hero-photo">
-    <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1600&auto=format&fit=crop" alt="Close-up of manicured nails with a soft nude polish" fetchpriority="high">
-    <figcaption>French &amp; gold — a Karen favourite</figcaption>
-  </figure>
-</section>
+</header>
 
-<!-- MARQUEE -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>Russian Manicure</span><span>·</span><span>Extensions</span><span>·</span><span>Overlay</span><span>·</span><span>Acrylics</span><span>·</span><span>Builder Gel</span><span>·</span><span>Polygel</span><span>·</span><span>Base Rubber</span><span>·</span><span>Pedicure</span><span>·</span>
-    <span>Russian Manicure</span><span>·</span><span>Extensions</span><span>·</span><span>Overlay</span><span>·</span><span>Acrylics</span><span>·</span><span>Builder Gel</span><span>·</span><span>Polygel</span><span>·</span><span>Base Rubber</span><span>·</span><span>Pedicure</span><span>·</span>
+<!-- FULL MENU — the only way to change sections -->
+<div class="menu-overlay" id="menuOverlay" role="dialog" aria-label="Site menu">
+  <div class="wrap">
+    <p class="eyebrow">Karen Quintero Nails · Charlotte, NC</p>
+    <ul class="menu-list">
+      <li><button type="button" data-goto="home"><span class="num">01</span>Home</button></li>
+      <li><button type="button" data-goto="services"><span class="num">02</span>Services</button></li>
+      <li><button type="button" data-goto="gallery"><span class="num">03</span>Gallery / Most Requested</button></li>
+      <li><button type="button" data-goto="transformations"><span class="num">04</span>Transformations</button></li>
+      <li><button type="button" data-goto="guide"><span class="num">05</span>What to Book</button></li>
+      <li><button type="button" data-goto="about"><span class="num">06</span>About Karen</button></li>
+      <li><button type="button" data-goto="book"><span class="num">07</span>Book / Contact</button></li>
+    </ul>
+    <div class="menu-foot">
+      <a href="https://wa.me/17047268969" target="_blank" rel="noopener">WhatsApp (704) 726-8969</a>
+      <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@karen.quinteronails" target="_blank" rel="noopener">TikTok</a>
+    </div>
   </div>
 </div>
 
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="wrap">
+<main class="screens" id="screens">
+
+<!-- 01 HOME -->
+<section class="screen active" id="screen-home" data-screen="home" aria-label="Home">
+  <div class="hero" id="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Nails · Charlotte, NC</p>
+      <h1>
+        <span class="line"><span>Nails that make</span></span>
+        <span class="line"><span>you <em>love</em></span></span>
+        <span class="line"><span>your hands.</span></span>
+      </h1>
+      <p>Hi, I&rsquo;m Karen. I create nails that make you love your hands — clean work, careful detail, and designs made for you.</p>
+      <div class="hero-actions">
+        <a class="btn" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
+        <button class="btn ghost" type="button" data-goto="gallery">See the styles</button>
+      </div>
+      <p class="hero-note"><strong>Russian manicure · Extensions · Overlay</strong><br>Booking is by WhatsApp only — (704) 726-8969</p>
+      <p class="hero-strip">Charlotte, NC &nbsp;·&nbsp; Russian manicure &nbsp;·&nbsp; Extensions &nbsp;·&nbsp; Overlay &nbsp;·&nbsp; Acrylics</p>
+    </div>
+    <div class="hero-photos">
+      <figure class="hero-photo-main">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1600&auto=format&fit=crop" alt="Close-up of manicured nails with a soft nude polish" fetchpriority="high">
+      </figure>
+      <figure class="hero-photo-small">
+        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy">
+        <figcaption>Glitter almond — most requested</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Russian Manicure</span><span>·</span><span>Extensions</span><span>·</span><span>Overlay</span><span>·</span><span>Acrylics</span><span>·</span><span>Builder Gel</span><span>·</span><span>Polygel</span><span>·</span><span>Base Rubber</span><span>·</span><span>Pedicure</span><span>·</span>
+      <span>Russian Manicure</span><span>·</span><span>Extensions</span><span>·</span><span>Overlay</span><span>·</span><span>Acrylics</span><span>·</span><span>Builder Gel</span><span>·</span><span>Polygel</span><span>·</span><span>Base Rubber</span><span>·</span><span>Pedicure</span><span>·</span>
+    </div>
+  </div>
+</section>
+
+<!-- 02 SERVICES -->
+<section class="screen" id="screen-services" data-screen="services" aria-label="Services">
+  <div class="section"><div class="wrap">
     <p class="eyebrow rv">Services</p>
     <h2 class="rv">The menu</h2>
     <p class="lede rv d1">Every service is done by hand, one client at a time. Tap a service to book it on WhatsApp — price and availability are confirmed there.</p>
     <div class="services-list">
-      <article class="service rv">
-        <div><h3>Russian Manicure</h3><p>A precise, clean manicure with detailed cuticle work. The base for a flawless, long-lasting finish.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="Russian manicure">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Extensions — Alargamientos</h3><p>Longer nails, shaped square or almond, built to the length you want.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="nail extensions">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Overlay — Recubrimiento</h3><p>A protective coating over your natural nails, for strength and a smooth, even shape.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="an overlay (recubrimiento)">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Acrylics</h3><p>Strong, elegant and long-lasting. The classic choice for long sets and bold designs.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="acrylic nails">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Builder Gel</h3><p>Strengthens your natural nails and gives them a natural shape, without the weight of extensions.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="builder gel">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Base Rubber</h3><p>A flexible base that protects your nails and helps the colour last longer.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="base rubber">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Polygel</h3><p>Light, flexible and durable — length and shape with a natural feel.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="polygel">Book on WhatsApp →</button></div>
-      </article>
-      <article class="service rv">
-        <div><h3>Pedicure</h3><p>Relaxation and care for your feet, finished with polish of your choice.</p></div>
-        <div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="a pedicure">Book on WhatsApp →</button></div>
-      </article>
+      <article class="service rv"><div><h3>Russian Manicure</h3><p>A precise, clean manicure with detailed cuticle work. The base for a flawless, long-lasting finish.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="Russian manicure">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Extensions — Alargamientos</h3><p>Longer nails, shaped square or almond, built to the length you want.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="nail extensions">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Overlay — Recubrimiento</h3><p>A protective coating over your natural nails, for strength and a smooth, even shape.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="an overlay (recubrimiento)">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Acrylics</h3><p>Strong, elegant and long-lasting. The classic choice for long sets and bold designs.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="acrylic nails">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Builder Gel</h3><p>Strengthens your natural nails and gives them a natural shape, without the weight of extensions.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="builder gel">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Base Rubber</h3><p>A flexible base that protects your nails and helps the colour last longer.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="base rubber">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Polygel</h3><p>Light, flexible and durable — length and shape with a natural feel.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="polygel">Book on WhatsApp →</button></div></article>
+      <article class="service rv"><div><h3>Pedicure</h3><p>Relaxation and care for your feet, finished with polish of your choice.</p></div><div class="book-col"><span class="price-note">Price on WhatsApp</span><button class="wa-link" data-service="a pedicure">Book on WhatsApp →</button></div></article>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<hr class="rule">
-
-<!-- GALLERY / STYLES -->
-<section class="section" id="styles">
-  <div class="wrap">
+<!-- 03 GALLERY / MOST REQUESTED -->
+<section class="screen" id="screen-gallery" data-screen="gallery" aria-label="Gallery">
+  <div class="section"><div class="wrap">
     <div class="gallery-head">
       <div>
-        <p class="eyebrow rv">Styles</p>
+        <p class="eyebrow rv">Gallery · Most requested</p>
         <h2 class="rv">What Karen does best</h2>
-        <p class="lede rv d1">Long square and almond shapes, nude bases, French tips, gold, crystals and hand-painted art.</p>
+        <p class="lede rv d1">Long square and almond shapes, nude bases, French tips, gold, crystals and hand-painted art. Tap any photo to see it bigger — and book that style.</p>
       </div>
     </div>
+    <h3 class="serif rv" style="font-size:28px;margin-top:40px">This month&rsquo;s most requested</h3>
+    <div class="hot-row">
+      <button class="hot-card rv" type="button" data-lightbox="0"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="French manicure with gold style example" loading="lazy"></figure><div class="g-label"><span>French + Gold</span><span>Square · Long</span></div></button>
+      <button class="hot-card rv d1" type="button" data-lightbox="1"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy"></figure><div class="g-label"><span>Glitter Almond</span><span>Almond · Crystals</span></div></button>
+      <button class="hot-card rv d2" type="button" data-lightbox="2"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Bold red nails style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span>Glossy · Statement</span></div></button>
+    </div>
     <div class="filters rv" role="group" aria-label="Filter styles">
-      <button class="filter-btn active" data-filter="all">All styles</button>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn hot" data-filter="hot">★ Hot pick</button>
       <button class="filter-btn" data-filter="french">French + Gold</button>
       <button class="filter-btn" data-filter="glitter">Glitter</button>
-      <button class="filter-btn" data-filter="bold">Bold Red</button>
-      <button class="filter-btn" data-filter="animal">Animal Print</button>
-      <button class="filter-btn" data-filter="floral">3D Floral</button>
+      <button class="filter-btn" data-filter="bold">Bold</button>
+      <button class="filter-btn" data-filter="animal">Animal</button>
+      <button class="filter-btn" data-filter="floral">3D</button>
       <button class="filter-btn" data-filter="natural">Natural</button>
     </div>
     <div class="gallery" id="gallery">
-      <div class="g-item rv" data-style="french">
-        <figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="French manicure style example" loading="lazy"></figure>
-        <div class="g-label"><span>French + Gold</span><span>Square · Long</span></div>
-      </div>
-      <div class="g-item rv d1" data-style="glitter">
-        <figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy"></figure>
-        <div class="g-label"><span>Glitter Almond</span><span>Almond · Crystals</span></div>
-      </div>
-      <div class="g-item rv d2" data-style="bold">
-        <figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Bold red nails style example" loading="lazy"></figure>
-        <div class="g-label"><span>Bold Red</span><span>Glossy · Statement</span></div>
-      </div>
-      <div class="g-item rv" data-style="animal">
-        <figure><img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?q=80&w=1200&auto=format&fit=crop" alt="Animal print nail art style example" loading="lazy"></figure>
-        <div class="g-label"><span>Animal Print</span><span>Leopard · Rhinestones</span></div>
-      </div>
-      <div class="g-item rv d1" data-style="floral">
-        <figure><img src="https://images.unsplash.com/photo-1599948128020-9a44505b0d1b?q=80&w=1200&auto=format&fit=crop" alt="3D floral nail art style example" loading="lazy"></figure>
-        <div class="g-label"><span>3D Floral</span><span>Bows · Flowers</span></div>
-      </div>
-      <div class="g-item rv d2" data-style="natural">
-        <figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Natural builder gel nails style example" loading="lazy"></figure>
-        <div class="g-label"><span>Natural Builder Gel</span><span>Nude · Clean</span></div>
-      </div>
+      <button class="g-item rv" type="button" data-style="french hot" data-title="French + Gold" data-sub="Square · Long" data-service="French + Gold nails" data-lightbox="0"><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="French manicure with gold style example" loading="lazy"></figure><div class="g-label"><span>French + Gold</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv d1" type="button" data-style="glitter hot" data-title="Glitter Almond" data-sub="Almond · Crystals" data-service="glitter almond nails" data-lightbox="1"><figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Glitter almond nails style example" loading="lazy"></figure><div class="g-label"><span>Glitter Almond</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv d2" type="button" data-style="bold hot" data-title="Bold Red" data-sub="Glossy · Statement" data-service="bold red nails" data-lightbox="2"><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Bold red nails style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span class="hot-tag">★ Hot pick</span></div></button>
+      <button class="g-item rv" type="button" data-style="animal" data-title="Animal Print" data-sub="Leopard · Rhinestones" data-service="animal print nails" data-lightbox="3"><figure><img src="https://images.unsplash.com/photo-1604902396830-aca29e19b067?q=80&w=1200&auto=format&fit=crop" alt="Animal print nail art style example" loading="lazy"></figure><div class="g-label"><span>Animal Print</span><span>Leopard · Rhinestones</span></div></button>
+      <button class="g-item rv d1" type="button" data-style="floral" data-title="3D Floral" data-sub="Bows · Flowers" data-service="3D floral nails" data-lightbox="4"><figure><img src="https://images.unsplash.com/photo-1599948128020-9a44505b0d1b?q=80&w=1200&auto=format&fit=crop" alt="3D floral nail art style example" loading="lazy"></figure><div class="g-label"><span>3D Floral</span><span>Bows · Flowers</span></div></button>
+      <button class="g-item rv d2" type="button" data-style="natural" data-title="Natural Builder Gel" data-sub="Nude · Clean" data-service="natural builder gel nails" data-lightbox="5"><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Natural builder gel nails style example" loading="lazy"></figure><div class="g-label"><span>Natural Builder Gel</span><span>Nude · Clean</span></div></button>
+      <button class="g-item rv" type="button" data-style="french" data-title="Soft Nude French" data-sub="Nude base · White tip" data-service="a soft nude French manicure" data-lightbox="6"><figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Soft nude French manicure style example" loading="lazy"></figure><div class="g-label"><span>Soft Nude French</span><span>Nude · White tip</span></div></button>
     </div>
     <p class="gallery-note rv">Photos are examples of styles — see Karen&rsquo;s real work on Instagram <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">@karen.quinteronails</a>.</p>
-  </div>
+  </div></div>
 </section>
 
-<!-- WHAT TO BOOK -->
-<section class="section" id="guide" style="background:var(--surface)">
-  <div class="wrap">
+<!-- 04 TRANSFORMATIONS -->
+<section class="screen" id="screen-transformations" data-screen="transformations" aria-label="Transformations">
+  <div class="section"><div class="wrap">
+    <p class="eyebrow rv">Cambios · Transformations</p>
+    <h2 class="rv">Before &amp; after</h2>
+    <p class="lede rv d1">The change Karen&rsquo;s clients come back for — from bare, natural nails to a finished set. These are style examples, not one client&rsquo;s photos.</p>
+    <div class="trans-pair">
+      <article class="trans-card rv">
+        <div class="trans-photos">
+          <figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Natural bare nails, before style example" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="Finished French and gold nails, after style example" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+        <div class="trans-body"><h3>Natural → French + Gold</h3><p>Clean cuticle work, a nude base and a crisp white tip with gold — the set Karen is asked for most.</p><div style="margin-top:16px"><button class="wa-link" data-service="a French + Gold set like the transformation">Book this look on WhatsApp →</button></div></div>
+      </article>
+      <article class="trans-card rv d1">
+        <div class="trans-photos">
+          <figure><img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Short natural nails, before style example" loading="lazy"><figcaption>Before</figcaption></figure>
+          <figure><img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?q=80&w=1200&auto=format&fit=crop" alt="Finished glitter almond nails, after style example" loading="lazy"><figcaption>After</figcaption></figure>
+        </div>
+        <div class="trans-body"><h3>Short → Glitter Almond</h3><p>Length, shape and sparkle — extensions finished with glitter and crystals for a night out.</p><div style="margin-top:16px"><button class="wa-link" data-service="a glitter almond set like the transformation">Book this look on WhatsApp →</button></div></div>
+      </article>
+    </div>
+    <p class="gallery-note rv">See real client transformations on her Instagram highlight “CAMBIOS” — <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">@karen.quinteronails</a>.</p>
+  </div></div>
+</section>
+
+<!-- 05 WHAT TO BOOK -->
+<section class="screen" id="screen-guide" data-screen="guide" aria-label="What to book">
+  <div class="section" style="background:var(--surface)"><div class="wrap">
     <p class="eyebrow rv">Not sure what to book?</p>
     <h2 class="rv">Pick by what you want</h2>
     <div class="guide">
-      <div class="guide-row rv">
-        <div class="guide-num">01</div>
-        <div><h3>Want length?</h3><p>Go long — square or almond, with a French tip, glitter or a bold colour.</p></div>
-        <p class="pick">Book: <span>Extensions, Acrylics or Polygel</span></p>
-      </div>
-      <div class="guide-row rv">
-        <div class="guide-num">02</div>
-        <div><h3>Want strong natural nails?</h3><p>Keep your own length, add strength and a clean, natural shape.</p></div>
-        <p class="pick">Book: <span>Builder Gel, Base Rubber or Overlay</span></p>
-      </div>
-      <div class="guide-row rv">
-        <div class="guide-num">03</div>
-        <div><h3>Want the classic clean look?</h3><p>A precise manicure with a nude base and a crisp white French tip.</p></div>
-        <p class="pick">Book: <span>Russian Manicure</span></p>
-      </div>
+      <div class="guide-row rv"><div class="guide-num">01</div><div><h3>Want length?</h3><p>Go long — square or almond, with a French tip, glitter or a bold colour.</p></div><p class="pick">Book: <span>Extensions, Acrylics or Polygel</span></p></div>
+      <div class="guide-row rv"><div class="guide-num">02</div><div><h3>Want strong natural nails?</h3><p>Keep your own length, add strength and a clean, natural shape.</p></div><p class="pick">Book: <span>Builder Gel, Base Rubber or Overlay</span></p></div>
+      <div class="guide-row rv"><div class="guide-num">03</div><div><h3>Want the classic clean look?</h3><p>A precise manicure with a nude base and a crisp white French tip.</p></div><p class="pick">Book: <span>Russian Manicure</span></p></div>
     </div>
     <p class="lede rv" style="margin-top:32px">Still not sure? Send Karen a photo of the nails you like on WhatsApp and she will tell you which service fits.</p>
-  </div>
+    <div class="rv" style="margin-top:28px"><a class="btn" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27m%20not%20sure%20what%20to%20book%20—%20can%20you%20help%20me%20choose%3F" target="_blank" rel="noopener">Ask Karen on WhatsApp</a></div>
+  </div></div>
 </section>
 
-<!-- ABOUT -->
-<section class="section" id="about">
-  <div class="wrap about">
+<!-- 06 ABOUT -->
+<section class="screen" id="screen-about" data-screen="about" aria-label="About Karen">
+  <div class="section"><div class="wrap about">
     <figure class="about-photo rv scale">
-      <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?q=80&w=1200&auto=format&fit=crop" alt="Close-up of a manicured hand" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=1200&auto=format&fit=crop" alt="Calm, clean salon space — atmosphere example" loading="lazy">
     </figure>
     <div>
       <p class="eyebrow rv">About Karen</p>
@@ -370,17 +435,18 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
       <p class="rv d1">I&rsquo;m a nail specialist in Charlotte, NC. I believe in quality, hygiene and love in every service — and in nails that make you love your hands.</p>
       <p class="rv d1">Spanish-speaking clients are always welcome. Every set is made for the person wearing it, never rushed, never the same twice.</p>
       <p class="sig rv d2">— Karen Quintero</p>
+      <p class="about-note rv d2">Photo above is an atmosphere example, not Karen&rsquo;s salon. See her real work on Instagram.</p>
       <div class="rv d2" style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap">
         <a class="btn" href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">Instagram</a>
         <a class="btn ghost" href="https://www.tiktok.com/@karen.quinteronails" target="_blank" rel="noopener">TikTok</a>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<!-- BOOK -->
-<section class="section book-band" id="book">
-  <div class="wrap">
+<!-- 07 BOOK / CONTACT -->
+<section class="screen" id="screen-book" data-screen="book" aria-label="Book">
+  <div class="book-band"><div class="wrap">
     <div>
       <p class="eyebrow" style="color:#fff">Book your appointment</p>
       <h2>Ready for your nails?</h2>
@@ -388,6 +454,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
       <div style="margin-top:30px">
         <a class="btn" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">Book on WhatsApp</a>
       </div>
+      <figure class="book-photo"><img src="https://images.unsplash.com/photo-1631730359585-38a4935cbec4?q=80&w=1200&auto=format&fit=crop" alt="Nail care products — example photo" loading="lazy"></figure>
     </div>
     <div class="book-lines">
       <div><b>WhatsApp / Phone</b><a href="https://wa.me/17047268969" target="_blank" rel="noopener">(704) 726-8969</a></div>
@@ -396,34 +463,44 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
       <div><b>Location</b><span>Charlotte, NC — location shared when you book</span></div>
       <div><b>Hours</b><span>Book by WhatsApp for availability</span></div>
     </div>
-  </div>
+  </div></div>
+  <footer>
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h3>Karen Quintero Nails</h3>
+          <p>Nails that make you love your hands. Russian manicure, extensions, overlay, acrylics, builder gel, polygel and pedicure in Charlotte, NC.</p>
+          <div class="foot-links">
+            <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">Instagram</a>
+            <a href="https://www.tiktok.com/@karen.quinteronails" target="_blank" rel="noopener">TikTok</a>
+            <a href="https://wa.me/17047268969" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <div>
+          <h3>Book</h3>
+          <p>WhatsApp: (704) 726-8969<br>Charlotte, NC — location shared when you book.<br>Book by WhatsApp for availability.</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>Photos are examples of styles — see Karen&rsquo;s real work on Instagram <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener" style="color:#fff">@karen.quinteronails</a>. Photos: Unsplash.</span>
+        <span>© 2026 Karen Quintero Nails · Charlotte, NC</span>
+      </div>
+    </div>
+  </footer>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <h3>Karen Quintero Nails</h3>
-        <p>Nails that make you love your hands. Russian manicure, extensions, overlay, acrylics, builder gel, polygel and pedicure in Charlotte, NC.</p>
-        <div class="foot-links">
-          <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">Instagram</a>
-          <a href="https://www.tiktok.com/@karen.quinteronails" target="_blank" rel="noopener">TikTok</a>
-          <a href="https://wa.me/17047268969" target="_blank" rel="noopener">WhatsApp</a>
-        </div>
-      </div>
-      <div>
-        <h3>Book</h3>
-        <p>WhatsApp: (704) 726-8969<br>Charlotte, NC — location shared when you book.<br>Book by WhatsApp for availability.</p>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>Photos are examples of styles — see Karen&rsquo;s real work on Instagram <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener" style="color:#fff">@karen.quinteronails</a>. Photos: Unsplash.</span>
-      <span>© 2026 Karen Quintero Nails · Charlotte, NC</span>
-    </div>
-  </div>
-</footer>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Style photo" aria-hidden="true">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
+  <figure>
+    <img id="lbImg" src="" alt="">
+    <figcaption><div><b id="lbTitle"></b><br><span id="lbSub"></span></div><a class="btn" id="lbBook" href="https://wa.me/17047268969" target="_blank" rel="noopener">Book this style</a></figcaption>
+  </figure>
+</div>
 
 <a class="wa-float" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">WhatsApp Karen</a>
 
@@ -432,48 +509,109 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   var hero=document.getElementById('hero');
   requestAnimationFrame(function(){ hero.classList.add('loaded'); });
 
-  var header=document.getElementById('header');
-  addEventListener('scroll',function(){ header.classList.toggle('scrolled', scrollY>8); },{passive:true});
-
-  var menuBtn=document.getElementById('menuBtn'), mobileNav=document.getElementById('mobileNav');
-  menuBtn.addEventListener('click',function(){
-    var open=mobileNav.classList.toggle('open');
+  /* --- hamburger-only navigation: one screen at a time, page never scrolls --- */
+  var menuBtn=document.getElementById('menuBtn'), menu=document.getElementById('menuOverlay');
+  var screens=document.querySelectorAll('.screen');
+  var current='home';
+  function setMenu(open){
+    menu.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open?'true':'false');
-    menuBtn.textContent=open?'Close':'Menu';
+    menuBtn.setAttribute('aria-label', open?'Close menu':'Open menu');
+  }
+  function showScreen(id){
+    if(!document.querySelector('[data-screen="'+id+'"]')) return;
+    current=id;
+    screens.forEach(function(s){
+      var on=s.getAttribute('data-screen')===id;
+      s.classList.toggle('active', on);
+      if(on){ s.scrollTop=0; }
+    });
+    setMenu(false);
+  }
+  menuBtn.addEventListener('click',function(){ setMenu(!menu.classList.contains('open')); });
+  document.querySelectorAll('[data-goto]').forEach(function(el){
+    el.addEventListener('click',function(){ showScreen(el.getAttribute('data-goto')); });
   });
-  mobileNav.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click',function(){ mobileNav.classList.remove('open'); menuBtn.textContent='Menu'; menuBtn.setAttribute('aria-expanded','false'); });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){ setMenu(false); closeLightbox(); }
   });
 
-  // WhatsApp per-service booking
+  /* --- WhatsApp per-service booking --- */
+  function waUrl(msg){ return 'https://wa.me/17047268969?text='+encodeURIComponent(msg); }
   document.querySelectorAll('.wa-link').forEach(function(btn){
     btn.addEventListener('click',function(){
       var msg="Hi Karen, I'd like to book " + btn.getAttribute('data-service') + ". Could you tell me the price and availability?";
-      window.open('https://wa.me/17047268969?text='+encodeURIComponent(msg),'_blank','noopener');
+      window.open(waUrl(msg),'_blank','noopener');
     });
   });
 
-  // Gallery filter
+  /* --- gallery filter + lightbox --- */
+  var galleryItems=Array.prototype.slice.call(document.querySelectorAll('#gallery .g-item'));
   var filterBtns=document.querySelectorAll('.filter-btn');
-  var items=document.querySelectorAll('.g-item');
+  function visibleItems(){
+    return galleryItems.filter(function(it){ return !it.classList.contains('hidden'); });
+  }
   filterBtns.forEach(function(btn){
     btn.addEventListener('click',function(){
       filterBtns.forEach(function(b){ b.classList.remove('active'); });
       btn.classList.add('active');
       var f=btn.getAttribute('data-filter');
-      items.forEach(function(it){
-        var show = f==='all' || it.getAttribute('data-style')===f;
+      galleryItems.forEach(function(it,i){
+        var styles=(it.getAttribute('data-style')||'').split(' ');
+        var show = f==='all' || styles.indexOf(f)>-1;
         it.classList.toggle('hidden', !show);
+        it.style.transitionDelay = show ? (Math.min(i,4)*60)+'ms' : '0ms';
       });
     });
   });
 
-  // Varied scroll reveals
+  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'),
+      lbTitle=document.getElementById('lbTitle'), lbSub=document.getElementById('lbSub'),
+      lbBook=document.getElementById('lbBook'), lbIndex=0;
+  function openLightbox(item){
+    var list=visibleItems();
+    lbIndex=Math.max(0, list.indexOf(item));
+    renderLightbox(list);
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+  }
+  function renderLightbox(list){
+    list=list||visibleItems();
+    if(!list.length) return;
+    lbIndex=(lbIndex+list.length)%list.length;
+    var it=list[lbIndex], img=it.querySelector('img');
+    lbImg.src=img.src; lbImg.alt=img.alt;
+    lbTitle.textContent=it.getAttribute('data-title')||'';
+    lbSub.textContent=it.getAttribute('data-sub')||'';
+    lbBook.href=waUrl("Hi Karen, I'd like to book " + (it.getAttribute('data-service')||'this style') + ". Could you tell me the price and availability?");
+  }
+  function closeLightbox(){
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+  }
+  galleryItems.forEach(function(it){ it.addEventListener('click',function(){ openLightbox(it); }); });
+  document.querySelectorAll('.hot-card').forEach(function(card){
+    card.addEventListener('click',function(){
+      var idx=parseInt(card.getAttribute('data-lightbox'),10);
+      openLightbox(galleryItems[idx]);
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click',closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click',function(){ lbIndex--; renderLightbox(); });
+  document.getElementById('lbNext').addEventListener('click',function(){ lbIndex++; renderLightbox(); });
+  lb.addEventListener('click',function(e){ if(e.target===lb) closeLightbox(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key==='ArrowLeft'){ lbIndex--; renderLightbox(); }
+    if(e.key==='ArrowRight'){ lbIndex++; renderLightbox(); }
+  });
+
+  /* --- varied scroll reveals, inside the active screen only --- */
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
       if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
     });
-  },{threshold:.15});
+  },{threshold:.12});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
