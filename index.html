@@ -114,47 +114,13 @@ header{position:relative;z-index:80;background:var(--bg);border-bottom:1px solid
 
 /* ---------- gallery ---------- */
 .gallery-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:36px}
-.filter-btn{background:transparent;border:1px solid var(--border);padding:9px 16px;font-size:13px;font-weight:700;letter-spacing:.03em;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease)}
-.filter-btn:hover{border-color:var(--ink)}
-.filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.filter-btn.hot.active{background:var(--accent);border-color:var(--accent)}
-.hot-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.hot-card{position:relative;overflow:hidden;background:var(--surface2);border:0;padding:0;text-align:left}
-.hot-card figure{overflow:hidden;aspect-ratio:4/5}
-.hot-card img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.hot-card:hover img{transform:scale(1.03)}
-.hot-badge{position:absolute;top:14px;left:14px;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px}
-.hot-card .g-label{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;background:var(--surface)}
-.hot-card .g-label span:last-child{color:var(--muted);font-weight:500}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-.g-item{overflow:hidden;background:var(--surface2);border:0;padding:0;text-align:left;transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.g-item.hidden{display:none}
-.g-item figure{overflow:hidden;aspect-ratio:4/5}
-.g-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease)}
-.g-item:hover img{transform:scale(1.03)}
-.g-item .g-label{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;font-size:14px;font-weight:600;background:var(--surface)}
-.g-item .g-label span:last-child{color:var(--muted);font-weight:500}
-.g-item .hot-tag{color:var(--accent);font-weight:700}
+.ig-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.ig-embed{background:var(--surface);border:1px solid var(--border);min-height:420px;display:flex;align-items:stretch;overflow:hidden}
+.ig-embed blockquote{margin:0;width:100%}
+.ig-embed iframe{width:100%}
 .gallery-note{margin-top:20px;font-size:14px;color:var(--muted)}
 
-/* ---------- lightbox ---------- */
-.lightbox{position:fixed;inset:0;z-index:120;background:rgba(34,26,24,.92);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s var(--ease),visibility .3s}
-.lightbox.open{opacity:1;visibility:visible}
-.lightbox figure{max-width:520px;width:100%;transform:scale(.96);transition:transform .3s var(--ease)}
-.lightbox.open figure{transform:scale(1)}
-.lightbox img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.lightbox figcaption{background:var(--surface);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.lightbox figcaption b{font-family:'Fraunces',serif;font-size:22px}
-.lightbox figcaption span{color:var(--muted);font-size:14px}
-.lb-btn{position:absolute;background:var(--surface);border:1px solid var(--border);width:48px;height:48px;font-size:22px;font-weight:700;transition:background .25s var(--ease),transform .25s var(--ease)}
-.lb-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.lb-btn:active{transform:scale(.95)}
-.lb-close{top:20px;right:20px}
-.lb-prev{left:16px;top:50%;transform:translateY(-50%)}
-.lb-next{right:16px;top:50%;transform:translateY(-50%)}
-.lb-prev:active,.lb-next:active{transform:translateY(-50%) scale(.95)}
-.lb-book{margin-top:14px}
+
 
 /* ---------- transformations ---------- */
 .trans-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
@@ -232,7 +198,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   .hero-photo-small{left:20px;width:52%;bottom:24px}
   .wrap{padding-left:20px;padding-right:20px}
   .section{padding:56px 0 72px}
-  .gallery,.hot-row{grid-template-columns:repeat(2,1fr)}
+  .ig-gallery{grid-template-columns:repeat(2,1fr)}
   .trans-pair{grid-template-columns:1fr}
   .guide-row{grid-template-columns:56px 1fr;gap:16px}
   .guide-row .pick{grid-column:2}
@@ -244,7 +210,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   .lb-prev{left:8px}.lb-next{right:8px}
 }
 @media (max-width:520px){
-  .gallery,.hot-row{grid-template-columns:1fr}
+  .ig-gallery{grid-template-columns:1fr}
   .service{grid-template-columns:1fr}
   .service .book-col{align-items:flex-start;text-align:left}
   .menu-list button{font-size:32px}
@@ -276,7 +242,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
     <ul class="menu-list">
       <li><button type="button" data-goto="home"><span class="num">01</span>Home</button></li>
       <li><button type="button" data-goto="services"><span class="num">02</span>Services</button></li>
-      <li><button type="button" data-goto="gallery"><span class="num">03</span>Gallery / Most Requested</button></li>
+      <li><button type="button" data-goto="gallery"><span class="num">03</span>Gallery</button></li>
       <li><button type="button" data-goto="transformations"><span class="num">04</span>Transformations</button></li>
       <li><button type="button" data-goto="guide"><span class="num">05</span>What to Book</button></li>
       <li><button type="button" data-goto="about"><span class="num">06</span>About Karen</button></li>
@@ -352,50 +318,148 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   <div class="section"><div class="wrap">
     <div class="gallery-head">
       <div>
-        <p class="eyebrow rv">Gallery · Most requested</p>
-        <h2 class="rv">What Karen does best</h2>
-        <p class="lede rv d1">Long square and almond shapes, nude bases, French tips, gold, crystals and hand-painted art. Tap any photo to see it bigger — and book that style.</p>
+        <p class="eyebrow rv">Gallery · Instagram</p>
+        <h2 class="rv">Every photo Karen has posted</h2>
+        <p class="lede rv d1">All 134 posts from <a href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">@karen.quinteronails</a>, newest first — photos, carousels and reels, straight from her Instagram. Tap any post to open it there.</p>
       </div>
     </div>
-    <h3 class="serif rv" style="font-size:28px;margin-top:40px">This month&rsquo;s most requested</h3>
-    <div class="hot-row">
-      <button class="hot-card rv" type="button" data-ig="https://www.instagram.com/p/Df3LhuHqbbT/" data-lightbox="0"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.pexels.com/photos/41062007/pexels-photo-41062007.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Long almond nails in deep burgundy, style example" loading="lazy"></figure><div class="g-label"><span>Vino Almond</span><span>Almond · Deep burgundy</span></div></button>
-      <button class="hot-card rv d1" type="button" data-ig="https://www.instagram.com/p/Df3LxWzK93g/" data-lightbox="1"><span class="hot-badge">★ Hot pick</span><figure><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1498326/inspiration/4a41d7c7699347b9a30ffaa0c8de3b-patricia-nails-inspiration-8061538c8e2546bab2d07bbfc9e054-booksy.jpeg" alt="Leopard print nails with nude base, style example" loading="lazy"></figure><div class="g-label"><span>Animal Print + Vino</span><span>Leopard · Burgundy</span></div></button>
-      <button class="hot-card rv d2" type="button" data-ig="https://www.instagram.com/p/Df3LDFyKexy/" data-lightbox="2"><span class="hot-badge">★ Hot pick</span><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Glossy red almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span>Glossy · Almond</span></div></button>
+    <div class="ig-gallery" id="gallery">
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DgBNnN9xZtx/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DgBNnN9xZtx/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3LxWzK93g/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3LxWzK93g/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3LhuHqbbT/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3LhuHqbbT/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3LQ9hqtCx/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3LQ9hqtCx/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3LDFyKexy/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3LDFyKexy/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3K9C9Ctxs/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3K9C9Ctxs/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3KbxYKq5H/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3KbxYKq5H/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3KV5Niulx/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3KV5Niulx/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3Jlp9qnVc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3Jlp9qnVc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3JEiXih_p/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3JEiXih_p/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3IQOdir0-/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3IQOdir0-/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3GXtQK4jQ/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3GXtQK4jQ/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3BL-ONwJD/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3BL-ONwJD/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3A51ptJwf/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3A51ptJwf/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Df3AnisBDtn/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Df3AnisBDtn/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfYBJwkRUUZ/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DfYBJwkRUUZ/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfYAxSBIcP1/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DfYAxSBIcP1/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DfX9aZ9xcqe/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DfX9aZ9xcqe/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DepFSVCx1iz/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DepFSVCx1iz/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dek6IqWRo_u/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Dek6IqWRo_u/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dek2yPZR7FS/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Dek2yPZR7FS/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Deg7DEuR41N/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Deg7DEuR41N/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dd41_Y1RV6y/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Dd41_Y1RV6y/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcWeMiYRQBy/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcWeMiYRQBy/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcRr3qdRUDe/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcRr3qdRUDe/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcRrUKNRKYa/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcRrUKNRKYa/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcRrBQoREsc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcRrBQoREsc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcEfVi4RHDt/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcEfVi4RHDt/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DcEfA_pR8oT/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DcEfA_pR8oT/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbwsaNHRetr/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DbwsaNHRetr/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbwJIS8nOtI/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DbwJIS8nOtI/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/Dbo1ZBERqqa/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/Dbo1ZBERqqa/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbY-UafxcOp/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DbY-UafxcOp/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DbY96m4xH1F/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DbY96m4xH1F/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZgV0XzxBiB/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZgV0XzxBiB/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZeDXhIRB8E/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZeDXhIRB8E/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZbVyHrsfoc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZbVyHrsfoc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZa8WNfRofO/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZa8WNfRofO/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZa5NJsRJR2/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZa5NJsRJR2/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DZJhqNCscyl/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DZJhqNCscyl/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DZDjgTFRw--/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DZDjgTFRw--/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY-LeSdRt3E/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DY-LeSdRt3E/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY8GtM0RQ2S/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DY8GtM0RQ2S/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DY0nGags0Mc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DY0nGags0Mc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYqBEgcxDQd/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYqBEgcxDQd/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYp_B4wRWYf/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYp_B4wRWYf/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYp9vFwRiti/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYp9vFwRiti/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYp7bOkRo8r/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYp7bOkRo8r/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYkoORIRCWM/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYkoORIRCWM/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYkoCAxxaQn/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYkoCAxxaQn/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYdK8YsRFpD/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYdK8YsRFpD/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYdJ48QRDWj/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYdJ48QRDWj/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYaLn1Lx3gF/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYaLn1Lx3gF/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DYaFvuXxPbd/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DYaFvuXxPbd/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DYTOnGOMvSu/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DYTOnGOMvSu/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DX4rKyARCcg/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DX4rKyARCcg/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DX4pkw4xPAA/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DX4pkw4xPAA/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DX4ntABRs64/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DX4ntABRs64/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWxIc2uEYYp/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DWxIc2uEYYp/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWUeZmnkR7l/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DWUeZmnkR7l/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWUcpJTEdP7/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DWUcpJTEdP7/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DWUcJvtEfLW/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DWUcJvtEfLW/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DWUbqhXEYCf/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DWUbqhXEYCf/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DV9n9D5kRrl/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DV9n9D5kRrl/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV9nW4DkYpc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DV9nW4DkYpc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DV9nHyukeOp/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DV9nHyukeOp/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DVtk_ZGjk-U/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DVtk_ZGjk-U/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DVtkgKAjls_/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DVtkgKAjls_/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DU3bSseDrZH/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DU3bSseDrZH/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DU3a4SEDgnt/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DU3a4SEDgnt/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DUoI3lVEWTd/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DUoI3lVEWTd/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DUQmqjwjmKN/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DUQmqjwjmKN/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DT1uTwoDCUW/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DT1uTwoDCUW/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTkvKwoDqJG/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTkvKwoDqJG/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTkukLxDisq/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTkukLxDisq/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DTkuEXnjoWB/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DTkuEXnjoWB/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTRlVKrjGu2/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTRlVKrjGu2/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTRk92GjHwR/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTRk92GjHwR/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTMBBRpAbNR/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTMBBRpAbNR/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DTMAIdFAeRt/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DTMAIdFAeRt/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DTJJERKkjb2/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DTJJERKkjb2/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DS_CU5NgZHG/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DS_CU5NgZHG/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DS_BNScAdTL/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DS_BNScAdTL/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DS_ALYhAVhc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DS_ALYhAVhc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSjaeZJjIc5/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DSjaeZJjIc5/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSciKhbjkA-/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DSciKhbjkA-/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DSchnGvjh1B/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DSchnGvjh1B/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DSYFo81gbu1/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DSYFo81gbu1/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DQsz4s4DE9V/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DQsz4s4DE9V/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DP-D3LIjIaO/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DP-D3LIjIaO/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPxPtywDJZc/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DPxPtywDJZc/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DPAe711DEYb/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DPAe711DEYb/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DO-FpRQjCsk/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DO-FpRQjCsk/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DOtMVssjtwS/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DOtMVssjtwS/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DOtLqZ_ju9a/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DOtLqZ_ju9a/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DObKb5QjZEn/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DObKb5QjZEn/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DObI8A2jR33/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DObI8A2jR33/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DMsyQk8M1b0/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DMsyQk8M1b0/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DMLQmlGsn5M/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DMLQmlGsn5M/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DLtUleuM_RI/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DLtUleuM_RI/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DLtT3elMaPb/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DLtT3elMaPb/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DLnVZ0oMR4V/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DLnVZ0oMR4V/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DLfohFAOadi/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DLfohFAOadi/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DLL9pq7M_MF/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DLL9pq7M_MF/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DLL9GjaMunn/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DLL9GjaMunn/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DLL786HMfED/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DLL786HMfED/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DK0A7tMvzda/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DK0A7tMvzda/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DK0AgG5vM2M/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DK0AgG5vM2M/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DKz_5g2Psv2/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DKz_5g2Psv2/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJhhJkQvc0R/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DJhhJkQvc0R/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJhgeFpPVRM/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DJhgeFpPVRM/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJMrNrWOV9D/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DJMrNrWOV9D/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJLIjt-MAW4/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DJLIjt-MAW4/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DJLH59OMWhd/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DJLH59OMWhd/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DIh5jyZMkPY/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DIh5jyZMkPY/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DIc6k6lspEP/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DIc6k6lspEP/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DIc51XIMc4F/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DIc51XIMc4F/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DIc5UtksgdO/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DIc5UtksgdO/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DIAyLnKsvJY/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DIAyLnKsvJY/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DH9WxgOh1ln/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DH9WxgOh1ln/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DH9VX_8BNLb/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DH9VX_8BNLb/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHw9nZlsU03/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHw9nZlsU03/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHwuuSaMTJJ/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHwuuSaMTJJ/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHoq1DzBvMT/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHoq1DzBvMT/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHn4jeosh8T/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHn4jeosh8T/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DHXex1Is7Hs/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DHXex1Is7Hs/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHUsSvosVfQ/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHUsSvosVfQ/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DHUsBBhMf9B/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DHUsBBhMf9B/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DGUPCEEM8sn/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DGUPCEEM8sn/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DGT_H5bM10V/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DGT_H5bM10V/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFvclvqv_6B/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DFvclvqv_6B/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DFvaxQ6vLif/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DFvaxQ6vLif/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DFvUb_vOV_u/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/reel/DFvUb_vOV_u/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
+      <div class="ig-embed"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DFt7oKMsnum/" data-instgrm-version="14" loading="lazy"><a href="https://www.instagram.com/p/DFt7oKMsnum/" target="_blank" rel="noopener">View this post on Instagram</a></blockquote></div>
     </div>
-    <div class="filters rv" role="group" aria-label="Filter styles">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn hot" data-filter="hot">★ Hot pick</button>
-      <button class="filter-btn" data-filter="vino">Vino</button>
-      <button class="filter-btn" data-filter="animal">Animal</button>
-      <button class="filter-btn" data-filter="bold">Bold</button>
-      <button class="filter-btn" data-filter="glitter">Glitter</button>
-      <button class="filter-btn" data-filter="natural">Natural</button>
-    </div>
-    <div class="gallery" id="gallery">
-      <button class="g-item rv" type="button" data-style="vino hot" data-title="Vino Almond" data-sub="Almond · Deep burgundy" data-service="a vino almond set" data-lightbox="0"><figure><img src="https://images.pexels.com/photos/41062007/pexels-photo-41062007.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Long almond nails in deep burgundy, style example" loading="lazy"></figure><div class="g-label"><span>Vino Almond</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv d1" type="button" data-style="animal hot" data-title="Animal Print + Vino" data-sub="Leopard · Burgundy" data-service="animal print + vino nails" data-lightbox="1"><figure><img src="https://d2zdpiztbgorvt.cloudfront.net/region1/us/1498326/inspiration/4a41d7c7699347b9a30ffaa0c8de3b-patricia-nails-inspiration-8061538c8e2546bab2d07bbfc9e054-booksy.jpeg" alt="Leopard print nails with nude base, style example" loading="lazy"></figure><div class="g-label"><span>Animal Print + Vino</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv d2" type="button" data-style="bold hot" data-title="Bold Red" data-sub="Glossy · Almond" data-service="bold red nails" data-lightbox="2"><figure><img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?q=80&w=1200&auto=format&fit=crop" alt="Glossy red almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Bold Red</span><span class="hot-tag">★ Hot pick</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Natural Nude" data-sub="Short · Clean" data-service="a natural nude set" data-ig="https://www.instagram.com/p/DgBNnN9xZtx/" data-lightbox="3"><figure><img src="https://images.pexels.com/photos/6941115/pexels-photo-6941115.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Short natural nude nails, style example" loading="lazy"></figure><div class="g-label"><span>Natural Nude</span><span>Short · Clean</span></div></button>
-      <button class="g-item rv d1" type="button" data-style="glitter" data-title="Silver Glitter" data-sub="Grey · Silver glitter" data-service="silver glitter nails" data-ig="https://www.instagram.com/p/Df3K9C9Ctxs/" data-lightbox="4"><figure><img src="https://images.unsplash.com/photo-1607779097040-26e80aa78e66?q=80&w=1200&auto=format&fit=crop" alt="Grey and silver glitter nails, style example" loading="lazy"></figure><div class="g-label"><span>Silver Glitter</span><span>Grey · Silver glitter</span></div></button>
-      <button class="g-item rv d2" type="button" data-style="bold glitter" data-title="Burgundy + Glitter" data-sub="Wine · Cat-eye glitter" data-service="burgundy nails with glitter" data-ig="https://www.instagram.com/p/Df3KbxYKq5H/" data-lightbox="5"><figure><img src="https://images.pexels.com/photos/35013068/pexels-photo-35013068.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Deep burgundy nails with a silver glitter accent, style example" loading="lazy"></figure><div class="g-label"><span>Burgundy + Glitter</span><span>Wine · Cat-eye glitter</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Soft Nude" data-sub="Nude pink · Almond" data-service="a soft nude set" data-ig="https://www.instagram.com/p/Df3KV5Niulx/" data-lightbox="6"><figure><img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?q=80&w=1200&auto=format&fit=crop" alt="Soft nude pink almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Soft Nude</span><span>Nude pink · Almond</span></div></button>
-      <button class="g-item rv" type="button" data-style="vino" data-title="Vino French" data-sub="Square · Nude base, burgundy tips" data-service="a vino French set" data-ig="https://www.instagram.com/p/DfYAxSBIcP1/" data-lightbox="7"><figure><img src="https://i.pinimg.com/originals/87/34/eb/8734ebcb32f8b94bb61bc7c35fe8be10.jpg" alt="Long square nails, nude base with burgundy French tips, style example" loading="lazy"></figure><div class="g-label"><span>Vino French</span><span>Square · Nude base, burgundy tips</span></div></button>
-      <button class="g-item rv" type="button" data-style="vino" data-title="Deep Vino" data-sub="Almond · Glossy solid burgundy" data-service="a deep vino set" data-ig="https://www.instagram.com/p/Df3LhuHqbbT/" data-lightbox="8"><figure><img src="https://i.pinimg.com/736x/51/3b/c7/513bc729fc48decf833d4cbbd8076d9e.jpg" alt="Glossy solid burgundy almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Deep Vino</span><span>Almond · Glossy solid burgundy</span></div></button>
-      <button class="g-item rv" type="button" data-style="vino animal" data-title="Vino Stiletto + Leopard" data-sub="Stiletto · Burgundy + leopard" data-service="a vino stiletto set with leopard print" data-ig="https://www.instagram.com/p/Df3LxWzK93g/" data-lightbox="9"><figure><img src="https://i.pinimg.com/originals/ed/7a/e0/ed7ae0f6962213f17f9d450680db2c2f.png" alt="Long stiletto nails, deep burgundy with leopard print accents, style example" loading="lazy"></figure><div class="g-label"><span>Vino Stiletto + Leopard</span><span>Stiletto · Burgundy + leopard</span></div></button>
-      <button class="g-item rv" type="button" data-style="animal" data-title="Leopard French" data-sub="Coffin · Nude-pink, leopard tips" data-service="leopard French nails" data-ig="https://www.instagram.com/p/Df3LxWzK93g/" data-lightbox="10"><figure><img src="https://i.pinimg.com/originals/7b/d6/a2/7bd6a298d28ea9081ece5d00c7c952b0.jpg" alt="Long coffin nails, nude-pink base with leopard print tips, style example" loading="lazy"></figure><div class="g-label"><span>Leopard French</span><span>Coffin · Nude-pink, leopard tips</span></div></button>
-      <button class="g-item rv" type="button" data-style="bold" data-title="Cherry Red" data-sub="Square · Glossy bright red" data-service="bright red nails" data-ig="https://www.instagram.com/p/Df3LDFyKexy/" data-lightbox="11"><figure><img src="https://i.pinimg.com/736x/b7/a8/2f/b7a82f73bd6fa4deb7b4c0ca0c9a60cf.jpg" alt="Glossy bright red square nails, style example" loading="lazy"></figure><div class="g-label"><span>Cherry Red</span><span>Square · Glossy bright red</span></div></button>
-      <button class="g-item rv" type="button" data-style="bold" data-title="Emerald Mirror" data-sub="Almond · Emerald mirror chrome" data-service="emerald mirror nails" data-ig="https://www.instagram.com/p/DZJhqNCscyl/" data-lightbox="12"><figure><img src="https://i.pinimg.com/1200x/43/fd/ba/43fdbad7fcc86567dc9ced7d10bebe76.jpg" alt="Almond nails, emerald green with mirror chrome shine, style example" loading="lazy"></figure><div class="g-label"><span>Emerald Mirror</span><span>Almond · Emerald mirror chrome</span></div></button>
-      <button class="g-item rv" type="button" data-style="bold" data-title="Pink Hearts" data-sub="Almond · Hot pink, red hearts" data-service="pink nails with hearts" data-ig="https://www.instagram.com/p/Df3Jlp9qnVc/" data-lightbox="13"><figure><img src="https://imgix.bustle.com/uploads/image/2024/4/11/a99f4f83-3338-497f-a497-b01df9c0d4d2-420057216_369216355750325_832015041437190460_n.jpg?w=414&h=414&fit=crop&crop=focalpoint&fp-x=0.5997&fp-y=0.2336&dpr=2" alt="Hot pink almond nails with small red hearts, style example" loading="lazy"></figure><div class="g-label"><span>Pink Hearts</span><span>Almond · Hot pink, red hearts</span></div></button>
-      <button class="g-item rv" type="button" data-style="glitter" data-title="Blue Glitter" data-sub="Almond · Royal blue glitter, silver swirls" data-service="blue glitter nails" data-ig="https://www.instagram.com/p/Df3K9C9Ctxs/" data-lightbox="14"><figure><img src="https://i.etsystatic.com/29646458/c/1686/1686/0/223/il/33af6e/4561081580/il_800x800.4561081580_5s03.jpg" alt="Royal blue glitter almond nails with silver swirls, style example" loading="lazy"></figure><div class="g-label"><span>Blue Glitter</span><span>Almond · Royal blue glitter, silver swirls</span></div></button>
-      <button class="g-item rv" type="button" data-style="glitter natural" data-title="Gold Glitter Tips" data-sub="Oval · Nude, gold glitter tips" data-service="gold glitter tip nails" data-ig="https://www.instagram.com/p/Df3KbxYKq5H/" data-lightbox="15"><figure><img src="https://nailtheglam.com/wp-content/uploads/2025/09/gold-festive-nail-designs-2.jpg" alt="Nude oval nails with gold glitter tips, style example" loading="lazy"></figure><div class="g-label"><span>Gold Glitter Tips</span><span>Oval · Nude, gold glitter tips</span></div></button>
-      <button class="g-item rv" type="button" data-style="bold natural" data-title="Colourful French" data-sub="Almond · Nude, multicolour French tips" data-service="colourful French nails" data-ig="https://www.instagram.com/p/Df3GXtQK4jQ/" data-lightbox="16"><figure><img src="https://i.pinimg.com/originals/e2/c7/61/e2c76182d197b6d7c31caa675b60fb70.webp" alt="Almond nails, nude base with multicolour French tips, style example" loading="lazy"></figure><div class="g-label"><span>Colourful French</span><span>Almond · Nude, multicolour French tips</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Baby Boomer" data-sub="Almond · Pale pink ombré" data-service="a baby boomer ombré set" data-ig="https://www.instagram.com/p/DgBNnN9xZtx/" data-lightbox="17"><figure><img src="https://i.pinimg.com/originals/d6/6e/bb/d66ebb32bdfe53cd9a5897a251759d60.jpg" alt="Pale pink ombré baby boomer almond nails, style example" loading="lazy"></figure><div class="g-label"><span>Baby Boomer</span><span>Almond · Pale pink ombré</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Milky White" data-sub="Oval · Milky white sheer" data-service="milky white nails" data-ig="https://www.instagram.com/p/DcRrUKNRKYa/" data-lightbox="18"><figure><img src="https://paidassighnments.com/wp-content/uploads/2026/01/milky_white_nails_sheer_translucent_finish-1-768x1365.jpeg" alt="Milky white sheer oval nails, style example" loading="lazy"></figure><div class="g-label"><span>Milky White</span><span>Oval · Milky white sheer</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Nude + Crystals" data-sub="Almond · Sheer nude-pink, rhinestones" data-service="nude nails with rhinestones" data-ig="https://www.instagram.com/p/Df3KV5Niulx/" data-lightbox="19"><figure><img src="https://socialglamm.com/wp-content/uploads/2025/09/Minimalist-Pink-with-Tiny-Crystal-Placement-662x1024.jpg" alt="Sheer nude-pink almond nails with tiny rhinestones, style example" loading="lazy"></figure><div class="g-label"><span>Nude + Crystals</span><span>Almond · Sheer nude-pink, rhinestones</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural" data-title="Classic French" data-sub="Almond · Nude, crisp white tips" data-service="a classic French manicure" data-ig="https://www.instagram.com/p/Df3KV5Niulx/" data-lightbox="20"><figure><img src="https://socialglamm.com/wp-content/uploads/2025/08/Minimalist-French-Almond-Tips-683x1024.jpg" alt="Classic French manicure, nude base with crisp white tips, style example" loading="lazy"></figure><div class="g-label"><span>Classic French</span><span>Almond · Nude, crisp white tips</span></div></button>
-      <button class="g-item rv" type="button" data-style="natural glitter" data-title="Lilac French" data-sub="Square · Nude, lilac tips + glitter" data-service="a lilac French set" data-ig="https://www.instagram.com/p/Df3KV5Niulx/" data-lightbox="21"><figure><img src="https://i.pinimg.com/474x/9e/3f/bb/9e3fbb3612c925cc5ed3195a3153b57b.jpg" alt="Square nails, nude base with lilac French tips and glitter, style example" loading="lazy"></figure><div class="g-label"><span>Lilac French</span><span>Square · Nude, lilac tips + glitter</span></div></button>
-    </div>
+    <p class="gallery-note">Photos load straight from Karen&rsquo;s Instagram — tap any post to see it there.</p>
   </div></div>
 </section>
 
@@ -496,7 +560,7 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
         </div>
       </div>
       <div class="foot-bottom">
-        <span>Photos: Unsplash &amp; Pexels.</span>
+        <span>Gallery photos: Karen&rsquo;s Instagram · Other photos: Unsplash &amp; Pexels.</span>
         <span>© 2026 Karen Quintero Nails · Charlotte, NC</span>
       </div>
     </div>
@@ -505,16 +569,6 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
 
 </main>
 
-<!-- LIGHTBOX -->
-<div class="lightbox" id="lightbox" role="dialog" aria-label="Style photo" aria-hidden="true">
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous photo">‹</button>
-  <button class="lb-btn lb-next" id="lbNext" aria-label="Next photo">›</button>
-  <figure>
-    <img id="lbImg" src="" alt="">
-    <figcaption><div><b id="lbTitle"></b><br><span id="lbSub"></span></div><a class="btn" id="lbBook" href="https://wa.me/17047268969" target="_blank" rel="noopener">Book this style</a><a class="btn ghost" id="lbIg" href="https://www.instagram.com/karen.quinteronails/" target="_blank" rel="noopener">See Karen&rsquo;s post</a></figcaption>
-  </figure>
-</div>
 
 <a class="wa-float" href="https://wa.me/17047268969?text=Hi%20Karen%2C%20I%27d%20like%20to%20book%20an%20appointment" target="_blank" rel="noopener">WhatsApp Karen</a>
 
@@ -559,68 +613,6 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
     });
   });
 
-  /* --- gallery filter + lightbox --- */
-  var galleryItems=Array.prototype.slice.call(document.querySelectorAll('#gallery .g-item'));
-  var filterBtns=document.querySelectorAll('.filter-btn');
-  function visibleItems(){
-    return galleryItems.filter(function(it){ return !it.classList.contains('hidden'); });
-  }
-  filterBtns.forEach(function(btn){
-    btn.addEventListener('click',function(){
-      filterBtns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      var f=btn.getAttribute('data-filter');
-      galleryItems.forEach(function(it,i){
-        var styles=(it.getAttribute('data-style')||'').split(' ');
-        var show = f==='all' || styles.indexOf(f)>-1;
-        it.classList.toggle('hidden', !show);
-        it.style.transitionDelay = show ? (Math.min(i,4)*60)+'ms' : '0ms';
-      });
-    });
-  });
-
-  var lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'),
-      lbTitle=document.getElementById('lbTitle'), lbSub=document.getElementById('lbSub'),
-      lbBook=document.getElementById('lbBook'), lbIg=document.getElementById('lbIg'), lbIndex=0;
-  function openLightbox(item){
-    var list=visibleItems();
-    lbIndex=Math.max(0, list.indexOf(item));
-    renderLightbox(list);
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden','false');
-  }
-  function renderLightbox(list){
-    list=list||visibleItems();
-    if(!list.length) return;
-    lbIndex=(lbIndex+list.length)%list.length;
-    var it=list[lbIndex], img=it.querySelector('img');
-    lbImg.src=img.src; lbImg.alt=img.alt;
-    lbTitle.textContent=it.getAttribute('data-title')||'';
-    lbSub.textContent=it.getAttribute('data-sub')||'';
-    lbBook.href=waUrl("Hi Karen, I'd like to book " + (it.getAttribute('data-service')||'this style') + ". Could you tell me the price and availability?");
-    lbIg.href=it.getAttribute('data-ig')||'https://www.instagram.com/karen.quinteronails/';
-  }
-  function closeLightbox(){
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden','true');
-  }
-  galleryItems.forEach(function(it){ it.addEventListener('click',function(){ openLightbox(it); }); });
-  document.querySelectorAll('.hot-card').forEach(function(card){
-    card.addEventListener('click',function(){
-      var idx=parseInt(card.getAttribute('data-lightbox'),10);
-      openLightbox(galleryItems[idx]);
-    });
-  });
-  document.getElementById('lbClose').addEventListener('click',closeLightbox);
-  document.getElementById('lbPrev').addEventListener('click',function(){ lbIndex--; renderLightbox(); });
-  document.getElementById('lbNext').addEventListener('click',function(){ lbIndex++; renderLightbox(); });
-  lb.addEventListener('click',function(e){ if(e.target===lb) closeLightbox(); });
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('open')) return;
-    if(e.key==='ArrowLeft'){ lbIndex--; renderLightbox(); }
-    if(e.key==='ArrowRight'){ lbIndex++; renderLightbox(); }
-  });
-
   /* --- varied scroll reveals, inside the active screen only --- */
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
@@ -630,5 +622,6 @@ footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
 </script>
+<script async src="https://www.instagram.com/embed.js"></script>
 </body>
 </html>
