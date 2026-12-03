@@ -12,7 +12,7 @@
 <style>
 :root{
   --bg:#F7F2EB; --surface:#FFFDF9; --surface2:#EFE6DB;
-  --ink:#221A18; --muted:#6E5F58; --accent:#7A2E3A; --accent-dark:#5E222C;
+  --ink:#221A18; --muted:#6E5F58; --accent:#6A4C93; --accent-dark:#523A75;
   --border:#E4DAD0; --ease:cubic-bezier(0.23,1,0.32,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -54,10 +54,10 @@ header{position:relative;z-index:80;background:var(--bg);border-bottom:1px solid
 .menu-overlay{position:fixed;inset:0;z-index:90;background:var(--accent);color:#fff;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .35s var(--ease),transform .35s var(--ease),visibility .35s}
 .menu-overlay.open{opacity:1;visibility:visible;transform:translateY(0)}
 .menu-overlay .wrap{width:100%}
-.menu-overlay p.eyebrow{color:#E8B4B8}
+.menu-overlay p.eyebrow{color:#EDE6FA}
 .menu-list{list-style:none;margin-top:24px}
 .menu-list button{display:flex;align-items:baseline;gap:18px;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.25);color:#fff;padding:14px 0;font-family:'Fraunces',serif;font-size:clamp(30px,5vw,52px);font-weight:600;text-align:left;transition:transform .3s var(--ease),color .25s var(--ease)}
-.menu-list button:hover{transform:translateX(10px);color:#F3D9C8}
+.menu-list button:hover{transform:translateX(10px);color:#E3D4F5}
 .menu-list button .num{font-family:'Archivo',sans-serif;font-size:13px;font-weight:700;letter-spacing:.2em}
 .menu-foot{margin-top:36px;display:flex;gap:24px;flex-wrap:wrap;font-weight:700}
 .menu-foot a{text-decoration:none}
@@ -176,7 +176,7 @@ footer h3{font-family:'Fraunces',serif;font-size:28px}
 footer p{color:rgba(255,255,255,.72);margin-top:12px;max-width:480px}
 .foot-links{display:flex;gap:24px;flex-wrap:wrap;margin-top:20px}
 .foot-links a{font-weight:700;text-decoration:none}
-.foot-links a:hover{color:#E8B4B8}
+.foot-links a:hover{color:#EDE6FA}
 .foot-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:48px;padding-top:24px;font-size:13px;color:rgba(255,255,255,.55);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 /* ---------- sticky whatsapp (mobile + desktop, never switches screens) ---------- */
